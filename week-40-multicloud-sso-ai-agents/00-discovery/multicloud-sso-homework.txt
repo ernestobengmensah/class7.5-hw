@@ -1,0 +1,7 @@
+HW: new user SSO setup; provision a new user (similar to how Chewbacca was made, but can't be Chewbacca), enforce MFA for sign ins, and successfully log into a server within at least one different cloud with the new user
+
+BAM 1: use claude to create a terraform user creation file that can be used within Azure. the vast majority/all of the process should be done in terraform. 
+
+BAM 2: work with claude to provision appropriate permissions for potential LLM / AI agent intended service accounts 
+
+BAM 3: BAM 2, but in terraform
