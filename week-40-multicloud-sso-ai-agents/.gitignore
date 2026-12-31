@@ -1,0 +1,30 @@
+# Terraform state and working dirs: state holds generated passwords, never commit it
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.tfstate.lock.info
+
+# Local-only variable files (anything secret goes here or in env vars)
+*.auto.tfvars
+secret*.tfvars
+*.local.tfvars
+
+# Unredacted screenshots (may show IDs/emails): local only. evidence/redacted/ is committed.
+evidence/raw/
+
+# Credentials of any kind
+*.pem
+*.pfx
+*.key
+*-key.json
+credentials*.json
+.env
+.env.*
