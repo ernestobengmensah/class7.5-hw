@@ -1,0 +1,204 @@
+﻿
+================================================================================
+SEIR-1 CROSS-CLOUD IAM - FINAL ALL-GATES VERIFICATION
+================================================================================
+GCP VM:              seir-crosscloud-01
+GCP Zone:            us-central1-a
+Azure Arc Resource:  seir-crosscloud-01
+Azure Resource Group:SEIR-ARC-RG
+Entra Device:        seir-crosscloud-01
+Entra User:          chewbacca@seir75.com
+Entra Security Group:SEIR_ARC_Users
+
+================================================================================
+PRE-FLIGHT - STUDENT DESKTOP
+================================================================================
+[PASS]          gcloud CLI installed
+                C:\ProgramData\chocolatey\lib\gcloudsdk\tools\google-cloud-sdk\bin\gcloud.CMD
+[PASS]          Azure CLI installed
+                C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin\az.CMD
+[PASS]          GCP authentication
+                <gcp-owner>
+[PASS]          GCP project selected
+                class7-5-sovereignman
+[PASS]          Expected GCP project matches
+                class7-5-sovereignman
+[PASS]          Azure CLI authenticated
+                <owner-admin>
+[PASS]          Azure subscription selected
+                Azure subscription 1 (<subscription-id>)
+[PASS]          Azure tenant detected
+                <tenant-id>
+[PASS]          Azure connectedmachine CLI extension
+                3.1.0
+
+================================================================================
+GATE 1 - GCP WINDOWS SERVER
+================================================================================
+[PASS]          GCP VM exists
+                seir-crosscloud-01
+[PASS]          GCP VM status
+                RUNNING
+[PASS]          GCP external IP
+                34.9.159.155
+[PASS]          RDP network tag
+                seir-rdp
+[PASS]          Windows Server 2025 detected
+[PASS]          Desktop Experience image
+                windows-server-2025-dc-v20261026
+[PASS]          RDP firewall rule exists
+                seir-allow-rdp
+[PASS]          Firewall permits TCP/3389
+[PASS]          RDP is not open to the Internet
+                <previous-operator-ip>/32
+[PASS]          Firewall targets RDP VM tag
+                seir-rdp
+[PASS]          TCP/3389 reachable from this desktop
+                34.9.159.155:3389 -- network path is healthy
+
+================================================================================
+GATE 2 - AZURE ARC BRIDGE
+================================================================================
+[PASS]          Microsoft.HybridCompute
+                Registered
+[PASS]          Microsoft.GuestConfiguration
+                Registered
+[PASS]          Microsoft.HybridConnectivity
+                Registered
+[PASS]          Azure Arc resource exists
+                seir-crosscloud-01
+[PASS]          Azure Arc status
+                Connected
+[PASS]          System-assigned managed identity
+                SystemAssigned
+[PASS]          Machine principal ID
+                d50ac953-4dbb-4423-a965-97be377380c6
+[PASS]          Arc tenant matches CLI tenant
+                <tenant-id>
+
+================================================================================
+GATE 3 - ENTRA DEVICE IDENTITY
+================================================================================
+[PASS]          AADLoginForWindows installed
+[PASS]          AADLoginForWindows state
+                Succeeded
+[PASS]          Entra device exists
+                seir-crosscloud-01
+[PASS]          Entra Device ID
+                da79bf8d-d0c5-4a51-9383-4849229d848b
+[MANUAL]        Local Entra join confirmation
+                On the VM run: dsregcmd /status and confirm AzureAdJoined : YES
+
+================================================================================
+GATE 4 - ENTRA HUMAN IDENTITY
+================================================================================
+[PASS]          Custom domain verified
+                seir75.com
+[PASS]          Entra user exists
+                chewbacca@seir75.com
+[PASS]          User UPN
+                chewbacca@seir75.com
+[PASS]          User type
+                Member
+[PASS]          User account enabled
+[PASS]          User Object ID
+                81052f3b-53bf-4ca6-8701-a7accc8e8905
+[PASS]          User and Arc tenant alignment
+                <tenant-id>
+[MANUAL]        User normal Entra authentication
+                Confirm the temporary password was changed and the user can sign into Entra normally.
+
+================================================================================
+GATE 5 - VM LOGIN ROLE MODEL
+================================================================================
+[PASS]          Built-in role exists: Virtual Machine User Login
+[PASS]          Built-in role exists: Virtual Machine Administrator Login
+[MANUAL]        Historical authorization test
+                Confirm that Gate 5 was manually demonstrated: direct VM User Login assignment caused a successful fresh Entra RDP session.
+
+================================================================================
+GATE 6 - ENTERPRISE GROUP AUTHORIZATION MODEL
+================================================================================
+[PASS]          Security group exists
+                SEIR_ARC_Users
+[PASS]          Group is security-enabled
+[PASS]          Group Object ID
+                bf662903-941d-41e0-b1bf-e94b929460d1
+[PASS]          User remains a group member
+                SEIR_ARC_Users
+[MANUAL]        Historical group authorization test
+                Confirm Gate 6 was demonstrated manually: group IN -> allowed, OUT -> denied, IN -> allowed.
+
+================================================================================
+GATE 7 - FINAL REVOCATION STATE
+================================================================================
+[PASS]          No direct/inherited user VM login role
+[PASS]          Group has no VM login role
+[PASS]          NO effective VM login authorization
+                Direct + inherited + group-derived login roles are absent.
+[PASS]          Arc remains healthy after revocation
+                Connected
+[PASS]          RDP network path still works
+                34.9.159.155:3389 reachable. Any new login denial should be IAM, not network failure.
+[MANUAL]        Fresh RDP attempt is denied
+                Start a NEW Entra-authenticated RDP attempt. Expected result: authorization denied.
+
+================================================================================
+FINAL SECURITY INVARIANTS
+================================================================================
+  - GCP compute remains operational
+      The VM should not have been damaged by IAM revocation.
+  - Azure Arc remains connected
+      The cross-cloud management bridge remains healthy.
+  - Entra device remains present
+      The server identity remains intact.
+  - Entra user remains enabled
+      Identity was not destroyed to remove access.
+  - Security group remains present
+      The group itself was not deleted.
+  - User remains a group member
+      Gate 7 removed GROUP PERMISSION, not membership.
+  - No VM login role remains
+      Authorization was removed cleanly.
+  - RDP TCP path remains reachable
+      Denial should come from IAM, not networking.
+
+================================================================================
+FINAL ALL-GATES SCOREBOARD
+================================================================================
+PRE       PASS           AUTO PASS=9  MANUAL=0  FAIL/ERROR=0
+GATE 1    PASS           AUTO PASS=11 MANUAL=0  FAIL/ERROR=0
+GATE 2    PASS           AUTO PASS=8  MANUAL=0  FAIL/ERROR=0
+GATE 3    PASS           AUTO PASS=4  MANUAL=1  FAIL/ERROR=0
+GATE 4    PASS           AUTO PASS=7  MANUAL=1  FAIL/ERROR=0
+GATE 5    PASS           AUTO PASS=2  MANUAL=1  FAIL/ERROR=0
+GATE 6    PASS           AUTO PASS=4  MANUAL=1  FAIL/ERROR=0
+GATE 7    PASS           AUTO PASS=5  MANUAL=1  FAIL/ERROR=0
+
+PASS:    50
+FAIL:    0
+ERROR:   0
+MANUAL:  5
+
+AUTOMATED FINAL-STATE VERIFICATION PASSED
+
+The environment is consistent with the expected post-Gate-7 state.
+
+COMPUTE        PASS
+NETWORK        PASS
+AZURE ARC      PASS
+DEVICE ID      PASS
+USER ID        PASS
+GROUP          PASS
+REVOCATION     PASS
+
+FINAL EXPECTED RESULT:
+Infrastructure is healthy.
+Identity is healthy.
+Network connectivity is healthy.
+VM login authorization has been removed.
+
+Complete the MANUAL checks before declaring the entire lab complete.
+
+Verification report: final_all_gates_report.json
+
