@@ -1,0 +1,345 @@
+{
+  "generated_utc": "2026-11-28T00:31:24.745254+00:00",
+  "expected_final_state": {
+    "compute": "healthy",
+    "network": "healthy",
+    "azure_arc": "connected",
+    "entra_device": "present",
+    "entra_user": "enabled",
+    "security_group": "present",
+    "group_membership": "present",
+    "vm_login_authorization": "absent"
+  },
+  "checks": [
+    {
+      "gate": "PRE",
+      "check": "gcloud CLI installed",
+      "status": "PASS",
+      "detail": "C:\\ProgramData\\chocolatey\\lib\\gcloudsdk\\tools\\google-cloud-sdk\\bin\\gcloud.CMD"
+    },
+    {
+      "gate": "PRE",
+      "check": "Azure CLI installed",
+      "status": "PASS",
+      "detail": "C:\\Program Files\\Microsoft SDKs\\Azure\\CLI2\\wbin\\az.CMD"
+    },
+    {
+      "gate": "PRE",
+      "check": "GCP authentication",
+      "status": "PASS",
+      "detail": "<gcp-owner>"
+    },
+    {
+      "gate": "PRE",
+      "check": "GCP project selected",
+      "status": "PASS",
+      "detail": "class7-5-sovereignman"
+    },
+    {
+      "gate": "PRE",
+      "check": "Expected GCP project matches",
+      "status": "PASS",
+      "detail": "class7-5-sovereignman"
+    },
+    {
+      "gate": "PRE",
+      "check": "Azure CLI authenticated",
+      "status": "PASS",
+      "detail": "<owner-admin>"
+    },
+    {
+      "gate": "PRE",
+      "check": "Azure subscription selected",
+      "status": "PASS",
+      "detail": "Azure subscription 1 (<subscription-id>)"
+    },
+    {
+      "gate": "PRE",
+      "check": "Azure tenant detected",
+      "status": "PASS",
+      "detail": "<tenant-id>"
+    },
+    {
+      "gate": "PRE",
+      "check": "Azure connectedmachine CLI extension",
+      "status": "PASS",
+      "detail": "3.1.0"
+    },
+    {
+      "gate": "GATE 1",
+      "check": "GCP VM exists",
+      "status": "PASS",
+      "detail": "seir-crosscloud-01"
+    },
+    {
+      "gate": "GATE 1",
+      "check": "GCP VM status",
+      "status": "PASS",
+      "detail": "RUNNING"
+    },
+    {
+      "gate": "GATE 1",
+      "check": "GCP external IP",
+      "status": "PASS",
+      "detail": "34.9.159.155"
+    },
+    {
+      "gate": "GATE 1",
+      "check": "RDP network tag",
+      "status": "PASS",
+      "detail": "seir-rdp"
+    },
+    {
+      "gate": "GATE 1",
+      "check": "Windows Server 2025 detected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "gate": "GATE 1",
+      "check": "Desktop Experience image",
+      "status": "PASS",
+      "detail": "windows-server-2025-dc-v20261026"
+    },
+    {
+      "gate": "GATE 1",
+      "check": "RDP firewall rule exists",
+      "status": "PASS",
+      "detail": "seir-allow-rdp"
+    },
+    {
+      "gate": "GATE 1",
+      "check": "Firewall permits TCP/3389",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "gate": "GATE 1",
+      "check": "RDP is not open to the Internet",
+      "status": "PASS",
+      "detail": "<previous-operator-ip>/32"
+    },
+    {
+      "gate": "GATE 1",
+      "check": "Firewall targets RDP VM tag",
+      "status": "PASS",
+      "detail": "seir-rdp"
+    },
+    {
+      "gate": "GATE 1",
+      "check": "TCP/3389 reachable from this desktop",
+      "status": "PASS",
+      "detail": "34.9.159.155:3389 -- network path is healthy"
+    },
+    {
+      "gate": "GATE 2",
+      "check": "Microsoft.HybridCompute",
+      "status": "PASS",
+      "detail": "Registered"
+    },
+    {
+      "gate": "GATE 2",
+      "check": "Microsoft.GuestConfiguration",
+      "status": "PASS",
+      "detail": "Registered"
+    },
+    {
+      "gate": "GATE 2",
+      "check": "Microsoft.HybridConnectivity",
+      "status": "PASS",
+      "detail": "Registered"
+    },
+    {
+      "gate": "GATE 2",
+      "check": "Azure Arc resource exists",
+      "status": "PASS",
+      "detail": "seir-crosscloud-01"
+    },
+    {
+      "gate": "GATE 2",
+      "check": "Azure Arc status",
+      "status": "PASS",
+      "detail": "Connected"
+    },
+    {
+      "gate": "GATE 2",
+      "check": "System-assigned managed identity",
+      "status": "PASS",
+      "detail": "SystemAssigned"
+    },
+    {
+      "gate": "GATE 2",
+      "check": "Machine principal ID",
+      "status": "PASS",
+      "detail": "d50ac953-4dbb-4423-a965-97be377380c6"
+    },
+    {
+      "gate": "GATE 2",
+      "check": "Arc tenant matches CLI tenant",
+      "status": "PASS",
+      "detail": "<tenant-id>"
+    },
+    {
+      "gate": "GATE 3",
+      "check": "AADLoginForWindows installed",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "gate": "GATE 3",
+      "check": "AADLoginForWindows state",
+      "status": "PASS",
+      "detail": "Succeeded"
+    },
+    {
+      "gate": "GATE 3",
+      "check": "Entra device exists",
+      "status": "PASS",
+      "detail": "seir-crosscloud-01"
+    },
+    {
+      "gate": "GATE 3",
+      "check": "Entra Device ID",
+      "status": "PASS",
+      "detail": "da79bf8d-d0c5-4a51-9383-4849229d848b"
+    },
+    {
+      "gate": "GATE 3",
+      "check": "Local Entra join confirmation",
+      "status": "MANUAL",
+      "detail": "On the VM run: dsregcmd /status and confirm AzureAdJoined : YES"
+    },
+    {
+      "gate": "GATE 4",
+      "check": "Custom domain verified",
+      "status": "PASS",
+      "detail": "seir75.com"
+    },
+    {
+      "gate": "GATE 4",
+      "check": "Entra user exists",
+      "status": "PASS",
+      "detail": "chewbacca@seir75.com"
+    },
+    {
+      "gate": "GATE 4",
+      "check": "User UPN",
+      "status": "PASS",
+      "detail": "chewbacca@seir75.com"
+    },
+    {
+      "gate": "GATE 4",
+      "check": "User type",
+      "status": "PASS",
+      "detail": "Member"
+    },
+    {
+      "gate": "GATE 4",
+      "check": "User account enabled",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "gate": "GATE 4",
+      "check": "User Object ID",
+      "status": "PASS",
+      "detail": "81052f3b-53bf-4ca6-8701-a7accc8e8905"
+    },
+    {
+      "gate": "GATE 4",
+      "check": "User and Arc tenant alignment",
+      "status": "PASS",
+      "detail": "<tenant-id>"
+    },
+    {
+      "gate": "GATE 4",
+      "check": "User normal Entra authentication",
+      "status": "MANUAL",
+      "detail": "Confirm the temporary password was changed and the user can sign into Entra normally."
+    },
+    {
+      "gate": "GATE 5",
+      "check": "Built-in role exists: Virtual Machine User Login",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "gate": "GATE 5",
+      "check": "Built-in role exists: Virtual Machine Administrator Login",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "gate": "GATE 5",
+      "check": "Historical authorization test",
+      "status": "MANUAL",
+      "detail": "Confirm that Gate 5 was manually demonstrated: direct VM User Login assignment caused a successful fresh Entra RDP session."
+    },
+    {
+      "gate": "GATE 6",
+      "check": "Security group exists",
+      "status": "PASS",
+      "detail": "SEIR_ARC_Users"
+    },
+    {
+      "gate": "GATE 6",
+      "check": "Group is security-enabled",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "gate": "GATE 6",
+      "check": "Group Object ID",
+      "status": "PASS",
+      "detail": "bf662903-941d-41e0-b1bf-e94b929460d1"
+    },
+    {
+      "gate": "GATE 6",
+      "check": "User remains a group member",
+      "status": "PASS",
+      "detail": "SEIR_ARC_Users"
+    },
+    {
+      "gate": "GATE 6",
+      "check": "Historical group authorization test",
+      "status": "MANUAL",
+      "detail": "Confirm Gate 6 was demonstrated manually: group IN -> allowed, OUT -> denied, IN -> allowed."
+    },
+    {
+      "gate": "GATE 7",
+      "check": "No direct/inherited user VM login role",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "gate": "GATE 7",
+      "check": "Group has no VM login role",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "gate": "GATE 7",
+      "check": "NO effective VM login authorization",
+      "status": "PASS",
+      "detail": "Direct + inherited + group-derived login roles are absent."
+    },
+    {
+      "gate": "GATE 7",
+      "check": "Arc remains healthy after revocation",
+      "status": "PASS",
+      "detail": "Connected"
+    },
+    {
+      "gate": "GATE 7",
+      "check": "RDP network path still works",
+      "status": "PASS",
+      "detail": "34.9.159.155:3389 reachable. Any new login denial should be IAM, not network failure."
+    },
+    {
+      "gate": "GATE 7",
+      "check": "Fresh RDP attempt is denied",
+      "status": "MANUAL",
+      "detail": "Start a NEW Entra-authenticated RDP attempt. Expected result: authorization denied."
+    }
+  ]
+}
