@@ -1,0 +1,34 @@
+# Terraform: state can hold generated passwords
+*.tfstate*
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+.terraform/
+*.tfplan
+tfplan*
+crash.log
+crash.*.log
+# .terraform.lock.hcl is not ignored: commit it for repeatable runs
+
+# Unredacted evidence
+evidence/raw/
+gate*_verification*
+# AWS lab screenshots: remove this line once they are reviewed or blurred
+/week-38-aws-cross-cloud-lab/Screenshots/
+
+# Local notes and tooling
+RESUME.md
+.claude/
+.venv/
+__pycache__/
+
+# Credentials
+balerica-appadmin-temp*
+*.pem
+*.pfx
+*.ppk
+*.key
+*-key.json
+credentials*.json
+.env*
+!.env.example
